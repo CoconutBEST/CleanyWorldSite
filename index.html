@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -37,6 +37,47 @@
             overflow-x: hidden;
         }
 
+        /* Анимации появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-on-scroll {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .donate-detail-card {
+            animation: scaleIn 0.5s ease-out forwards;
+            animation-delay: calc(var(--card-index) * 0.1s);
+        }
+
         /* Шапка сайта */
         header {
             background: rgba(19, 21, 26, 0.85);
@@ -45,6 +86,7 @@
             position: sticky;
             top: 0;
             z-index: 100;
+            animation: fadeIn 0.5s ease-out;
         }
 
         nav {
@@ -528,6 +570,351 @@
             stroke: #ffffff;
         }
 
+        /* ================= СЕКЦИЯ ДЕТАЛЬНОГО ОПИСАНИЯ ДОНАТОВ ================= */
+        .donate-details-section {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #00e676 0%, #69f0ae 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .donate-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .donate-detail-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 0;
+            overflow: hidden;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .donate-detail-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 230, 118, 0.3);
+            box-shadow: 0 20px 50px rgba(0, 230, 118, 0.15);
+        }
+
+        .donate-card-header {
+            padding: 20px 24px;
+            background: linear-gradient(135deg, rgba(0, 230, 118, 0.1) 0%, rgba(0, 230, 118, 0.05) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .donate-card-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .donate-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 4px 16px rgba(0, 230, 118, 0.3);
+        }
+
+        .donate-card-name h3 {
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .donate-card-badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: absolute;
+            top: 20px;
+            right: 24px;
+        }
+
+        .badge-starter {
+            background: rgba(76, 175, 80, 0.2);
+            color: #81c784;
+        }
+
+        .badge-popular {
+            background: rgba(255, 193, 7, 0.2);
+            color: #ffd54f;
+        }
+
+        .badge-premium {
+            background: rgba(156, 39, 176, 0.2);
+            color: #ba68c8;
+        }
+
+        .badge-vip {
+            background: rgba(244, 67, 54, 0.2);
+            color: #ef5350;
+        }
+
+        .donate-card-body {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .donate-features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .donate-features-list li {
+            font-size: 14px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.6;
+        }
+
+        .donate-features-list li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 900;
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .donate-additional-info {
+            background: rgba(0, 230, 118, 0.05);
+            border: 1px solid rgba(0, 230, 118, 0.15);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 20px 24px 0 24px;
+        }
+
+        .donate-additional-info h4 {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .info-item {
+            font-size: 13px;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            text-align: center;
+        }
+
+        .info-item strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .donate-card-footer {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .donate-details-button {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .donate-details-button:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .donate-details-button svg {
+            flex-shrink: 0;
+        }
+
+        .donate-buy-button {
+            width: 100%;
+            background: var(--accent);
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            padding: 16px 24px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .donate-buy-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .donate-buy-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .donate-buy-button:hover {
+            background: var(--accent-hover);
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0, 230, 118, 0.4);
+        }
+
+        .donate-buy-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Пульсирующий бейдж для популярных донатов */
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(255, 193, 7, 0);
+            }
+        }
+
+        .badge-popular {
+            animation: pulse 2s infinite;
+        }
+
+        .badge-vip {
+            animation: pulse 2s infinite;
+            animation-delay: 0.5s;
+        }
+
+        /* Таблица сравнения */
+        .comparison-table-wrapper {
+            overflow-x: auto;
+            margin-top: 30px;
+            border-radius: 20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .comparison-table th {
+            background: rgba(0, 230, 118, 0.08);
+            font-weight: 800;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-table td {
+            color: var(--text-muted);
+        }
+
+        .comparison-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .comparison-check {
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .comparison-cross {
+            color: #f87171;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
         /* ================= КАТЕГОРИИ И КАРТОЧКИ ТОВАРОВ ================= */
         .shop-section {
             display: flex;
@@ -745,13 +1132,29 @@
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 20px;
-            max-width: 460px;
+            max-width: 700px;
             width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
             padding: 24px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
             display: flex;
             flex-direction: column;
             gap: 16px;
+        }
+
+        .modal-card::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .modal-card::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .modal-card::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
         }
 
         .modal-top {
@@ -761,8 +1164,23 @@
         }
 
         .modal-top h3 {
-            font-size: 18px;
+            font-size: 24px;
             font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-donate-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 16px rgba(0, 230, 118, 0.3);
         }
 
         .modal-close {
@@ -779,6 +1197,35 @@
         .modal-close:hover {
             color: #ffffff;
             background: rgba(255, 255, 255, 0.12);
+        }
+
+        .modal-donate-price {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid rgba(0, 230, 118, 0.3);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .modal-donate-price-value {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--accent);
+        }
+
+        .modal-donate-price-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .modal-section-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--accent);
+            margin: 12px 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .modal-list {
@@ -845,6 +1292,9 @@
             .products-grid {
                 grid-template-columns: repeat(3, 1fr);
             }
+            .donate-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
         }
 
         @media (max-width: 960px) {
@@ -854,6 +1304,15 @@
             }
             .buy-btn {
                 width: 100%;
+            }
+            .donate-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .comparison-table-wrapper {
+                overflow-x: scroll;
+            }
+            .comparison-table {
+                min-width: 900px;
             }
         }
 
@@ -879,11 +1338,34 @@
             .products-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+            .section-header h2 {
+                font-size: 32px;
+            }
         }
 
         @media (max-width: 520px) {
             .products-grid {
                 grid-template-columns: 1fr;
+            }
+            .donate-card-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .donate-card-badge {
+                position: static;
+                margin-top: 8px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .donate-card-footer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .donate-buy-button {
+                width: 100%;
             }
         }
     </style>
@@ -898,9 +1380,10 @@
             </a>
 
             <ul>
-                <li><a href="#donate" class="nav-donate">Донаты</a></li>
-                <li><a href="#links">Ссылки</a></li>
-                <li><a href="#how-to-play">Как играть?</a></li>
+                <li><a href="#donate">Купить валюту</a></li>
+                <li><a href="#donate-details">Описание донатов</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#donate" class="nav-donate">💎 Донаты</a></li>
             </ul>
         </nav>
     </header>
@@ -1005,6 +1488,572 @@
             </button>
         </section>
 
+        <!-- Детальное описание донатов -->
+        <section class="donate-details-section">
+            <div class="section-header">
+                <h2>🎁 Привилегии на CleanyWorld</h2>
+                <p>Выбери подходящий донат и получи уникальные возможности на сервере</p>
+            </div>
+
+            <div class="donate-cards-grid">
+                <!-- TRAPER -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓣ</div>
+                            <h3>TRAPER</h3>
+                        </div>
+                        <span class="donate-card-badge badge-starter">Стартовый</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit traper</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительное</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>3 региона</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>2 точки</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('traper')">
+                            Купить за 23₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PHANTOM -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓘ</div>
+                            <h3>IMPERATOR</h3>
+                        </div>
+                        <span class="donate-card-badge badge-popular">Выгодный</span>
+                    </div>
+                            <h3>IMPERATOR</h3>
+                        </div>
+                        <span class="donate-card-badge badge-popular">Выгодный</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit imperator</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-card-footer">
+                        <div class="donate-additional-info" style="flex: 1; margin: 0;">
+                            <h4>Дополнительно</h4>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span>Приватов:</span>
+                                    <strong>15 регионов</strong>
+                                </div>
+                                <div class="info-item">
+                                    <span>Домов:</span>
+                                    <strong>15 точек</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="donate-buy-button" onclick="addToCartById('imperator')">
+                            Купить за 199₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MAGISTER -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓜ</div>
+                            <h3>MAGISTER</h3>
+                        </div>
+                        <span class="donate-card-badge badge-popular">Расширенный</span>
+                    </div>
+                            <h3>MAGISTER</h3>
+                        </div>
+                        <span class="donate-card-badge badge-popular">Расширенный</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit magister</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>30 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>40 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('magister')">
+                            Купить за 280₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PANDA -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓑ</div>
+                            <h3>PANDA</h3>
+                        </div>
+                        <span class="donate-card-badge badge-premium">Премиум</span>
+                    </div>
+                            <h3>PANDA</h3>
+                        </div>
+                        <span class="donate-card-badge badge-premium">Премиум</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit panda</li>
+                            <li>Дополнительный кит - /kit plus</li>
+                            <li>Включить день/ночь - /day, /night</li>
+                            <li>Изменить погоду - /sun, /rain</li>
+                            <li>Выдать донат игроку - /grant</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Режим полета - /fly</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Посмотреть чужой инвентарь - /invsee</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>45 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>60 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('panda')">
+                            Купить за 549₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- WARDEN -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓦ</div>
+                            <h3>WARDEN</h3>
+                        </div>
+                        <span class="donate-card-badge badge-premium">Премиум</span>
+                    </div>
+                            <h3>WARDEN</h3>
+                        </div>
+                        <span class="donate-card-badge badge-premium">Премиум</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit warden</li>
+                            <li>Дополнительный кит - /kit plus</li>
+                            <li>Включить день/ночь - /day, /night</li>
+                            <li>Изменить погоду - /sun, /rain</li>
+                            <li>Выдать донат игроку - /grant</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Режим полета - /fly</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Посмотреть чужой инвентарь - /invsee</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>45 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>60 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('warden')">
+                            Купить за 699₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- LION -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓛ</div>
+                            <h3>LION</h3>
+                        </div>
+                        <span class="donate-card-badge badge-vip">VIP</span>
+                    </div>
+                            <h3>LION</h3>
+                        </div>
+                        <span class="donate-card-badge badge-vip">VIP</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit lion</li>
+                            <li>Ударить молнией - /lightning</li>
+                            <li>Включить день/ночь - /day, /night</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Изменить погоду - /sun, /rain</li>
+                            <li>Выдать донат игроку - /grant</li>
+                            <li>Дополнительный кит - /kit plus</li>
+                            <li>Режим полета - /fly</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Посмотреть чужой инвентарь - /invsee</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>60 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>80 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('lion')">
+                            Купить за 999₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KILLER -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓚ</div>
+                            <h3>KILLER</h3>
+                        </div>
+                        <span class="donate-card-badge badge-vip">Максимум</span>
+                    </div>
+                            <h3>KILLER</h3>
+                        </div>
+                        <span class="donate-card-badge badge-vip">Максимум</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit killer</li>
+                            <li>Ударить молнией - /lightning</li>
+                            <li>Включить день/ночь - /day, /night</li>
+                            <li>Режим полета - /fly</li>
+                            <li>Изменить погоду - /sun, /rain</li>
+                            <li>Выдать донат игроку - /grant</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Дополнительный кит - /kit plus</li>
+                            <li>Дополнительный кит (VIP) - /kit plusvip</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Посмотреть чужой инвентарь - /invsee</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>150 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>200 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('killer')">
+                            Купить за 1599₽
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SANTA -->
+                <div class="donate-detail-card">
+                    <div class="donate-card-header">
+                        <div class="donate-card-name">
+                            <div class="donate-icon-badge">Ⓢ</div>
+                            <h3>SANTA</h3>
+                        </div>
+                        <span class="donate-card-badge badge-vip">Эксклюзив</span>
+                    </div>
+                    <div class="donate-card-body"><ul class="donate-features-list">
+                            <li>Уникальный кит - /kit santa</li>
+                            <li>Ударить молнией - /lightning</li>
+                            <li>Включить день/ночь - /day, /night</li>
+                            <li>Режим полета - /fly</li>
+                            <li>Изменить погоду - /sun, /rain</li>
+                            <li>Выдать донат игроку - /grant</li>
+                            <li>Надеть блок - /hat</li>
+                            <li>Узнать координаты - /getpos</li>
+                            <li>Написать объявление - /broadcast</li>
+                            <li>Очистить инвентарь - /clear</li>
+                            <li>Виртуальный верстак - /craft</li>
+                            <li>Восполнить голод - /feed</li>
+                            <li>Дополнительный кит - /kit plus</li>
+                            <li>Дополнительный кит (VIP) - /kit plusvip</li>
+                            <li>Потушить себя от огня - /ext</li>
+                            <li>Далекая телепортация - /rtpfar</li>
+                            <li>Телепортация рядом с игроками - /rtpnear</li>
+                            <li>Игнорировать игрока - /ignore</li>
+                            <li>Посмотреть чужой инвентарь - /invsee</li>
+                            <li>Починить предмет - /repair</li>
+                            <li>Найти игрока - /near</li>
+                            <li>Пополнить здоровье - /heal</li>
+                            <li>Сменить ник в игре - /nick</li>
+                            <li>Установить личное время - /ptime</li>
+                        </ul>
+                    </div>
+                    <div class="donate-additional-info">
+                        <h4>Дополнительно</h4>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <span>Приватов:</span>
+                                <strong>150 регионов</strong>
+                            </div>
+                            <div class="info-item">
+                                <span>Домов:</span>
+                                <strong>200 точек</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="donate-card-footer">
+                        <button class="donate-buy-button" onclick="addToCartById('santa')">
+                            Купить — Акция
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица сравнения -->
+            <div class="section-header">
+                <h2>📊 Сравнение привилегий</h2>
+                <p>Выбери оптимальный вариант для себя</p>
+            </div>
+
+            <div class="comparison-table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Возможность</th>
+                            <th>TRAPER</th>
+                            <th>PHANTOM</th>
+                            <th>IMPERATOR</th>
+                            <th>MAGISTER</th>
+                            <th>PANDA</th>
+                            <th>WARDEN</th>
+                            <th>LION</th>
+                            <th>KILLER</th>
+                            <th>SANTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Уникальный кит</td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Режим полета /fly</td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Виртуальный верстак</td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Молния /lightning</td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Доп. кит /kit plus</td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>VIP кит /kit plusvip</td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-cross">✗</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                            <td><span class="comparison-check">✓</span></td>
+                        </tr>
+                        <tr>
+                            <td>Количество приватов</td>
+                            <td>3</td>
+                            <td>7</td>
+                            <td>15</td>
+                            <td>30</td>
+                            <td>45</td>
+                            <td>45</td>
+                            <td>60</td>
+                            <td>150</td>
+                            <td>150</td>
+                        </tr>
+                        <tr>
+                            <td>Количество домов</td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td>15</td>
+                            <td>40</td>
+                            <td>60</td>
+                            <td>60</td>
+                            <td>80</td>
+                            <td>200</td>
+                            <td>200</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
         <!-- Категории и карточки привилегий / товаров -->
         <section class="shop-section" id="catalog">
             <div class="categories-bar" role="tablist" aria-label="Категории магазина">
@@ -1037,6 +2086,41 @@
             </div>
             <ul class="modal-list" id="details-list"></ul>
             <button class="modal-submit" id="details-add-btn">Добавить в корзину</button>
+        </div>
+    </div>
+
+    <!-- Модалка «Описание доната» -->
+    <div class="modal-backdrop" id="donate-description-modal" onclick="closeOnBackdrop(event, 'donate-description-modal')">
+        <div class="modal-card">
+            <div class="modal-top">
+                <h3 id="donate-desc-title">
+                    <span class="modal-donate-badge" id="donate-desc-badge">Ⓣ</span>
+                    <span id="donate-desc-name">TRAPER</span>
+                </h3>
+                <button class="modal-close" onclick="closeModal('donate-description-modal')">×</button>
+            </div>
+            
+            <div class="modal-donate-price">
+                <div class="modal-donate-price-value" id="donate-desc-price">23₽</div>
+                <div class="modal-donate-price-label">Единовременная покупка</div>
+            </div>
+
+            <div class="modal-section-title">🎮 Возможности</div>
+            <ul class="modal-list" id="donate-desc-features"></ul>
+
+            <div class="modal-section-title">📋 Дополнительная информация</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
+                <div style="background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.2); border-radius: 12px; padding: 16px; text-align: center;">
+                    <div style="font-size: 24px; font-weight: 900; color: var(--accent);" id="donate-desc-regions">3</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Регионов/Приватов</div>
+                </div>
+                <div style="background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.2); border-radius: 12px; padding: 16px; text-align: center;">
+                    <div style="font-size: 24px; font-weight: 900; color: var(--accent);" id="donate-desc-homes">2</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">Точек дома</div>
+                </div>
+            </div>
+
+            <button class="modal-submit" id="donate-desc-buy-btn">Добавить в корзину и купить</button>
         </div>
     </div>
 
@@ -1160,28 +2244,28 @@
                     id: 'traper',
                     title: 'Донат TRAPER',
                     price: 23,
-                    img: makeArt('#0b2416', '#164228', '#00e676', '🧨'),
+                    img: './Ночной ловушечник в зелёном свете.png',
                     details: ['Лимит приватов: до 3 регионов', 'Доступ к базовым командам выживания', 'Префикс [TRAPER] в чате и табе']
                 },
                 {
                     id: 'phantom',
                     title: 'Донат PHANTOM',
                     price: 119,
-                    img: makeArt('#121636', '#262d6b', '#4dd0e1', '👻'),
+                    img: './Сияющий страж подземной пещеры.png',
                     details: ['Лимит приватов: до 7 регионов', 'Расширенные наборы и команды', 'Префикс [PHANTOM] в чате и табе']
                 },
                 {
                     id: 'imperator',
                     title: 'Донат IMPERATOR',
                     price: 199,
-                    img: makeArt('#2b0d14', '#591622', '#ff5252', '👑'),
+                    img: './Император в золотой тронной зале.png',
                     details: ['Лимит приватов: до 15 регионов', 'Дополнительные слоты и киты', 'Префикс [IMPERATOR] в чате и табе']
                 },
                 {
                     id: 'magister',
                     title: 'Донат MAGISTER',
                     price: 280,
-                    img: makeArt('#2e1508', '#692d0c', '#ffab40', '🔮'),
+                    img: './Огненный маг в блочном мире.png',
                     hasDetails: true,
                     details: ['Лимит приватов: до 30 регионов', 'Команды /hat, /workbench, /enderchest', 'Уникальный префикс [MAGISTER]']
                 },
@@ -1189,7 +2273,7 @@
                     id: 'panda',
                     title: 'Донат PANDA',
                     price: 549,
-                    img: makeArt('#0e2919', '#1e5934', '#69f0ae', '🐼'),
+                    img: './Милый панда в бамбуковом лесу.png',
                     hasDetails: true,
                     details: ['Лимит приватов: до 45 регионов', 'Усиленный набор предметов и привилегий', 'Уникальный префикс [PANDA]']
                 },
@@ -1197,22 +2281,30 @@
                     id: 'warden',
                     title: 'Донат WARDEN',
                     price: 699,
-                    img: makeArt('#081e2c', '#0e4261', '#00e5ff', '💠'),
+                    img: './Сияющий страж подземной пещеры.png',
                     details: ['Лимит приватов: до 45 регионов', 'Топовые наборы и расширенные права', 'Префикс [WARDEN] в чате и табе']
                 },
                 {
                     id: 'lion',
                     title: 'Донат LION',
                     price: 999,
-                    img: makeArt('#331c06', '#733e0c', '#ffd740', '🦁'),
+                    img: './Король саванны в лучах заката.png',
                     details: ['Лимит приватов: до 60 регионов', 'Премиум-возможности и наборы', 'Префикс [LION] в чате и табе']
                 },
                 {
                     id: 'killer',
                     title: 'Донат KILLER',
                     price: 1599,
-                    img: makeArt('#2b070b', '#630c15', '#ff1744', '🗡️'),
+                    img: './Кубический убийца под красной луной.png',
                     details: ['Лимит приватов: до 150 регионов', 'Максимальный набор прав и китов', 'Префикс [KILLER] в чате и табе']
+                },
+                {
+                    id: 'santa',
+                    title: 'Донат SANTA',
+                    price: 1599,
+                    img: './Сундук VIP-привилегий сияния.png',
+                    hasDetails: true,
+                    details: ['Лимит приватов: до 150 регионов', 'Эксклюзивный праздничный набор', 'VIP кит /kit plusvip', 'Префикс [SANTA] в чате и табе']
                 }
             ],
             cases: [
@@ -1412,7 +2504,216 @@
             window.open('https://cwo.trademc.org', '_blank');
         }
 
+        // Данные о донатах для модального окна
+        const DONATE_DESCRIPTIONS = {
+            traper: {
+                badge: 'Ⓣ',
+                name: 'TRAPER',
+                price: '23₽',
+                regions: 3,
+                homes: 2,
+                features: [
+                    'Уникальный кит с базовым снаряжением - /kit traper',
+                    'Возможность надеть любой блок на голову - /hat',
+                    'Узнать свои текущие координаты - /getpos',
+                    'Быстро очистить инвентарь - /clear',
+                    'Телепортация в случайное безопасное место вдали от спавна - /rtpfar',
+                    'Уникальный префикс [TRAPER] в игровом чате и табе',
+                    'Идеально подходит для старта на сервере'
+                ]
+            },
+            phantom: {
+                badge: 'Ⓕ',
+                name: 'PHANTOM',
+                price: '119₽',
+                regions: 7,
+                homes: 5,
+                features: [
+                    'Уникальный улучшенный кит - /kit phantom',
+                    'Надеть блок на голову - /hat',
+                    'Узнать координаты - /getpos',
+                    'Очистить инвентарь - /clear',
+                    'Далекая телепортация - /rtpfar',
+                    'Виртуальный верстак в любом месте - /craft',
+                    'Восполнить голод моментально - /feed',
+                    'Потушить огонь на себе - /ext',
+                    'Игнорировать нежелательных игроков - /ignore',
+                    'Уникальный префикс [PHANTOM] в чате',
+                    'Расширенные возможности для комфортной игры'
+                ]
+            },
+            imperator: {
+                badge: 'Ⓘ',
+                name: 'IMPERATOR',
+                price: '199₽',
+                regions: 15,
+                homes: 15,
+                features: [
+                    'Мощный кит с редкими ресурсами - /kit imperator',
+                    'Все возможности привилегии PHANTOM',
+                    'Починить инструмент или броню - /repair',
+                    'Найти ближайшего игрока - /near',
+                    'Установить личное время суток - /ptime',
+                    'Уникальный престижный префикс [IMPERATOR]',
+                    'Значительно увеличенный лимит приватов и домов',
+                    'Оптимальный баланс цены и возможностей'
+                ]
+            },
+            magister: {
+                badge: 'Ⓜ',
+                name: 'MAGISTER',
+                price: '280₽',
+                regions: 30,
+                homes: 40,
+                features: [
+                    'Расширенный кит высокого уровня - /kit magister',
+                    'Все возможности IMPERATOR',
+                    'Написать объявление для всего сервера - /broadcast',
+                    'Восстановить здоровье полностью - /heal',
+                    'Сменить игровой ник - /nick',
+                    'Телепортация рядом с другими игроками - /rtpnear',
+                    'Уникальный магический префикс [MAGISTER]',
+                    'Большой лимит для масштабного строительства',
+                    'Идеально для активных игроков'
+                ]
+            },
+            panda: {
+                badge: 'Ⓑ',
+                name: 'PANDA',
+                price: '549₽',
+                regions: 45,
+                homes: 60,
+                features: [
+                    'Премиальный кит с уникальными предметами - /kit panda',
+                    'Дополнительный бонусный кит - /kit plus',
+                    'Управление временем суток на сервере - /day, /night',
+                    'Изменение погоды - /sun, /rain',
+                    'Выдать привилегию другому игроку - /grant',
+                    'Режим креативного полета - /fly',
+                    'Просмотр инвентаря других игроков - /invsee',
+                    'Все предыдущие возможности включены',
+                    'Эксклюзивный префикс [PANDA]',
+                    'Премиум-уровень для серьезных игроков'
+                ]
+            },
+            warden: {
+                badge: 'Ⓦ',
+                name: 'WARDEN',
+                price: '699₽',
+                regions: 45,
+                homes: 60,
+                features: [
+                    'Мощный кит стража - /kit warden',
+                    'Дополнительный кит - /kit plus',
+                    'Полный контроль над временем и погодой',
+                    'Выдача привилегий игрокам - /grant',
+                    'Режим полета - /fly',
+                    'Просмотр чужих инвентарей - /invsee',
+                    'Все административные команды выживания',
+                    'Телепортации в любую точку',
+                    'Уникальный темный префикс [WARDEN]',
+                    'Премиум-привилегия с максимальным комфортом'
+                ]
+            },
+            lion: {
+                badge: 'Ⓛ',
+                name: 'LION',
+                price: '999₽',
+                regions: 60,
+                homes: 80,
+                features: [
+                    'Королевский кит - /kit lion',
+                    'Призыв молнии на указанную точку - /lightning',
+                    'Дополнительный VIP кит - /kit plus',
+                    'Режим полета - /fly',
+                    'Управление временем и погодой',
+                    'Выдача донатов - /grant',
+                    'Написание объявлений - /broadcast',
+                    'Просмотр чужих инвентарей - /invsee',
+                    'Все предыдущие возможности',
+                    'Золотой престижный префикс [LION]',
+                    'VIP-привилегия для лидеров сервера',
+                    'Максимальный лимит для строительства империй'
+                ]
+            },
+            killer: {
+                badge: 'Ⓚ',
+                name: 'KILLER',
+                price: '1599₽',
+                regions: 150,
+                homes: 200,
+                features: [
+                    'Максимальный кит с легендарными предметами - /kit killer',
+                    'Базовый дополнительный кит - /kit plus',
+                    'VIP кит с эксклюзивными предметами - /kit plusvip',
+                    'Призыв молнии - /lightning',
+                    'Полный контроль над сервером (время, погода)',
+                    'Режим полета - /fly',
+                    'Выдача привилегий - /grant',
+                    'Все административные команды',
+                    'Телепортации без ограничений',
+                    'Просмотр и управление инвентарями',
+                    'Легендарный красный префикс [KILLER]',
+                    'Абсолютный максимум возможностей',
+                    'Огромный лимит приватов и домов',
+                    'Привилегия для настоящих королей сервера'
+                ]
+            },
+            santa: {
+                badge: 'Ⓢ',
+                name: 'SANTA',
+                price: '1599₽ / Акция',
+                regions: 150,
+                homes: 200,
+                features: [
+                    'Эксклюзивный праздничный кит - /kit santa',
+                    'Базовый дополнительный кит - /kit plus',
+                    'VIP кит с эксклюзивными предметами - /kit plusvip',
+                    'Призыв молнии - /lightning',
+                    'Полный контроль над временем и погодой',
+                    'Режим полета - /fly',
+                    'Выдача привилегий игрокам - /grant',
+                    'Все возможности привилегии KILLER',
+                    'Уникальный праздничный префикс [SANTA]',
+                    'Максимальные лимиты приватов и домов',
+                    'Ограниченная новогодняя акция',
+                    'Коллекционная привилегия для истинных фанатов'
+                ]
+            }
+        };
+
+        function openDonateDetails(donateId) {
+            const donateData = DONATE_DESCRIPTIONS[donateId];
+            if (!donateData) return;
+
+            document.getElementById('donate-desc-badge').innerText = donateData.badge;
+            document.getElementById('donate-desc-name').innerText = donateData.name;
+            document.getElementById('donate-desc-price').innerText = donateData.price;
+            document.getElementById('donate-desc-regions').innerText = donateData.regions;
+            document.getElementById('donate-desc-homes').innerText = donateData.homes;
+
+            const featuresList = document.getElementById('donate-desc-features');
+            featuresList.innerHTML = donateData.features.map(feature => `<li>${feature}</li>`).join('');
+
+            const buyBtn = document.getElementById('donate-desc-buy-btn');
+            buyBtn.onclick = () => {
+                addToCartById(donateId);
+                closeModal('donate-description-modal');
+                openCartModal();
+            };
+
+            document.getElementById('donate-description-modal').classList.add('open');
+        }
+
         renderProducts();
+
+        // Анимация карточек донатов при загрузке
+        document.addEventListener('DOMContentLoaded', () => {
+            const donateCards = document.querySelectorAll('.donate-detail-card');
+            donateCards.forEach((card, index) => {
+                card.style.setProperty('--card-index', index);
+            });
+        });
 
         // Подгрузка реального онлайна сервера mc.cleanyworld.fun
         fetch('https://api.mcsrvstat.us/3/mc.cleanyworld.fun')
